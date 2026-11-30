@@ -1,0 +1,77 @@
+
+name: Cachet CI Pipeline
+
+
+on:
+  push:
+    # Se ejecuta al subir cambios directos a cualquiera de estas ramas
+    branches: [ main, master, develop, "2.4", "3.x" ]
+  pull_request:
+    # Se ejecuta al abrir o actualizar un Pull Request hacia estas ramas
+    branches: [ main, master, develop ]
+
+jobs:
+  # Definición del trabajo principal de Integración Continua (CI)
+  ci:
+    # Sistema operativo virtual donde correrán los pasos
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Se descarga el código fuente del repositorio en el entorno de ejecución
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Se instala PHP 8.3 y herramientas clave de calidad y dependencias
+      - name: Setup PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer, phpstan, pint
+          coverage: none # Desactiva cobertura (Xdebug/PCOV) para mayor velocidad
+
+      # 3. Guarda y reutiliza paquetes descargados para acelerar futuras ejecuciones
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      # 4. Instala las dependencias PHP definidas en composer.json / composer.lock
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      # 5. Crea el archivo .env si no existe y genera la clave de seguridad de Laravel
+      - name: Prepare environment file
+        run: |
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+          php artisan key:generate --force || true
+
+      # 6. Ejecuta análisis estático (PHPStan) y revisión de estilo (Pint)
+      - name: Static analysis and code style
+        run: |
+          if [ -f vendor/bin/phpstan ]; then
+            ./vendor/bin/phpstan analyse --no-progress
+          else
+            phpstan analyse --no-progress
+          fi
+          if [ -f vendor/bin/pint ]; then
+            ./vendor/bin/pint --test
+          fi
+
+      # 7. Ejecuta las pruebas automáticas usando una base de datos SQLite en memoria
+      - name: Run unit and feature tests
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ":memory:"
+        run: |
+          if [ -f vendor/bin/phpunit ]; then
+            ./vendor/bin/phpunit
+          elif [ -f vendor/bin/pest ]; then
+            ./vendor/bin/pest
+          else
+            php artisan test
+          fi
