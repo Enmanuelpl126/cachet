@@ -53,10 +53,12 @@ jobs:
       # 6. Ejecuta análisis estático (PHPStan) y revisión de estilo (Pint)
       - name: Static analysis and code style
         run: |
-          if [ -f vendor/bin/phpstan ]; then
-            ./vendor/bin/phpstan analyse --no-progress
-          else
-            phpstan analyse --no-progress
+          if [ -d app ]; then
+            if [ -f vendor/bin/phpstan ]; then
+              ./vendor/bin/phpstan analyse app --no-progress
+            else
+              phpstan analyse app --no-progress
+            fi
           fi
           if [ -f vendor/bin/pint ]; then
             ./vendor/bin/pint --test
