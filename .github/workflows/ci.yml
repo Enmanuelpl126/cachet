@@ -36,6 +36,9 @@ jobs:
       - name: Instalar dependencias
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Publicar los assets de Cachet
+        run: php artisan vendor:publish --tag=cachet-assets --ansi --force
+
       - name: Preparar Laravel para las pruebas
         run: |
           if [ ! -f .env ]; then
