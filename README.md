@@ -15,9 +15,10 @@
     <a href="https://github.com/cachethq/cachet/stargazers">
         <img src="https://img.shields.io/github/stars/cachethq/cachet" alt="GitHub Stars">
     </a>
+
 </p>
 
-Cachet, the open source self-hosted status page system.
+Cachet, the dfs open source self-hosted status page system.
 
 ## Cachet 3.x Announcement
 
