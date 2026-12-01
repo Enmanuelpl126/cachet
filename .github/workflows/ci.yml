@@ -43,6 +43,16 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
 
+      - name: Generar SBOM con Syft
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/src" anchore/syft:v1.57.2 dir:/src -o cyclonedx-json=/src/cachet-sbom.cdx.json
+
+      - name: Publicar SBOM como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: cachet-sbom
+          path: cachet-sbom.cdx.json
+          retention-days: 30
+
       - name: Instalar dependencias
         run: composer install --no-interaction --prefer-dist --no-progress
 
