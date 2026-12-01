@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Configurar PHP 8.3 con extensiones necesarias para Laravel/Cachet y SQLite
+      # 2. Configurar PHP 8.3 con extensiones necesarias
       - name: Setup PHP and Composer
         uses: shivammathur/setup-php@v2
         with:
@@ -24,7 +24,14 @@ jobs:
           tools: composer, phpstan
           coverage: none
 
-      # 3. Caché de Composer para acelerar ejecuciones
+      # 3. Configurar Node.js para compilar los assets de Vite
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # 4. Caché de dependencias de Composer
       - name: Cache Composer dependencies
         uses: actions/cache@v4
         with:
@@ -33,11 +40,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-composer-
 
-      # 4. Instalación de dependencias PHP
-      - name: Install dependencies
+      # 5. Instalar dependencias PHP
+      - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      # 5. Preparación mínima del entorno Laravel (.env, clave y directorios de caché)
+      # 6. Preparar entorno Laravel (.env, clave y carpetas de almacenamiento)
       - name: Prepare environment
         run: |
           if [ ! -f .env ] && [ -f .env.example ]; then
@@ -46,20 +53,41 @@ jobs:
           mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
           php artisan key:generate --force
 
-      # 6. Análisis estático y linter (sintaxis PHP + PHPStan nivel 0 sin bloquear por legacy)
-      - name: Static analysis and linter
+      # 7. Compilar assets de Vite y asegurar manifest.json en public/vendor/cachethq/cachet/build/
+      - name: Build and publish Vite assets
         run: |
-          echo "Ejecutando linter de sintaxis PHP en app/ y tests/..."
-          find app tests -name "*.php" -print0 | xargs -0 -n1 php -l
-
-          echo "Ejecutando análisis estático con PHPStan (nivel 0)..."
-          if [ -f vendor/bin/phpstan ]; then
-            ./vendor/bin/phpstan analyse app --level=0 --no-progress
-          else
-            phpstan analyse app --level=0 --no-progress
+          if [ -f package-lock.json ]; then
+            npm ci
+            npm run build
+          elif [ -f package.json ]; then
+            npm install
+            npm run build
           fi
 
-      # 7. Ejecución de pruebas con Pest (priorizando Unit tests si existen; o suite completa)
+          php artisan vendor:publish --tag=cachet-assets --force || true
+          php artisan vendor:publish --force || true
+
+          if [ ! -f public/vendor/cachethq/cachet/build/manifest.json ] && [ -f public/build/manifest.json ]; then
+            mkdir -p public/vendor/cachethq/cachet/build
+            cp -r public/build/* public/vendor/cachethq/cachet/build/
+          fi
+
+          ls -la public/vendor/cachethq/cachet/build/manifest.json
+
+      # 8. Linter de sintaxis PHP y análisis estático con PHPStan
+      - name: Static analysis and linter
+        run: |
+          find app tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+          if [ -d app ]; then
+            if [ -f vendor/bin/phpstan ]; then
+              ./vendor/bin/phpstan analyse app --level=0 --no-progress
+            else
+              phpstan analyse app --level=0 --no-progress
+            fi
+          fi
+
+      # 9. Ejecutar suite de pruebas con Pest (incluyendo SmokeTest)
       - name: Run tests
         env:
           APP_ENV: testing
@@ -70,8 +98,4 @@ jobs:
           SESSION_DRIVER: array
           QUEUE_CONNECTION: sync
         run: |
-          if [ -d tests/Unit ] && [ "$(find tests/Unit -name '*Test.php' | wc -l)" -gt 0 ]; then
-            ./vendor/bin/pest tests/Unit
-          else
-            ./vendor/bin/pest
-          fi
+          ./vendor/bin/pest
