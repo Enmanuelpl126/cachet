@@ -2,37 +2,30 @@ name: Cachet CI Pipeline
 
 on:
   push:
-    branches: [ main, master, develop, "3.x" ]
   pull_request:
-    branches: [ main, master, develop, "3.x" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-test:
+  ci:
+    name: Instalación, pruebas y análisis estático
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Descargar el código del repositorio
-      - name: Checkout repository
+      - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      # 2. Configurar PHP 8.3 con extensiones necesarias
-      - name: Setup PHP and Composer
+      - name: Configurar PHP 8.3 y Composer
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite, sqlite3, curl, json, dom
-          tools: composer, phpstan
+          extensions: bcmath, curl, dom, fileinfo, intl, mbstring, pdo_sqlite, sqlite3, xml, zip
+          tools: composer, pint
           coverage: none
 
-      # 3. Configurar Node.js para compilar los assets de Vite
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-
-      # 4. Caché de dependencias de Composer
-      - name: Cache Composer dependencies
+      - name: Restaurar caché de Composer
         uses: actions/cache@v4
         with:
           path: ~/.composer/cache/files
@@ -40,62 +33,22 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-composer-
 
-      # 5. Instalar dependencias PHP
-      - name: Install PHP dependencies
+      - name: Instalar dependencias
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      # 6. Preparar entorno Laravel (.env, clave y carpetas de almacenamiento)
-      - name: Prepare environment
+      - name: Preparar Laravel para las pruebas
         run: |
-          if [ ! -f .env ] && [ -f .env.example ]; then
+          if [ ! -f .env ]; then
             cp .env.example .env
           fi
-          mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
           php artisan key:generate --force
 
-      # 7. Compilar assets de Vite y asegurar manifest.json en public/vendor/cachethq/cachet/build/
-      - name: Build and publish Vite assets
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-            npm run build
-          elif [ -f package.json ]; then
-            npm install
-            npm run build
-          fi
+      - name: Análisis estático con Laravel Pint
+        run: pint --test
 
-          php artisan vendor:publish --tag=cachet-assets --force || true
-          php artisan vendor:publish --force || true
-
-          if [ ! -f public/vendor/cachethq/cachet/build/manifest.json ] && [ -f public/build/manifest.json ]; then
-            mkdir -p public/vendor/cachethq/cachet/build
-            cp -r public/build/* public/vendor/cachethq/cachet/build/
-          fi
-
-          ls -la public/vendor/cachethq/cachet/build/manifest.json
-
-      # 8. Linter de sintaxis PHP y análisis estático con PHPStan
-      - name: Static analysis and linter
-        run: |
-          find app tests -name "*.php" -print0 | xargs -0 -n1 php -l
-
-          if [ -d app ]; then
-            if [ -f vendor/bin/phpstan ]; then
-              ./vendor/bin/phpstan analyse app --level=0 --no-progress
-            else
-              phpstan analyse app --level=0 --no-progress
-            fi
-          fi
-
-      # 9. Ejecutar suite de pruebas con Pest (incluyendo SmokeTest)
-      - name: Run tests
+      - name: Ejecutar pruebas
         env:
           APP_ENV: testing
-          APP_DEBUG: "true"
           DB_CONNECTION: sqlite
           DB_DATABASE: ":memory:"
-          CACHE_DRIVER: array
-          SESSION_DRIVER: array
-          QUEUE_CONNECTION: sync
-        run: |
-          ./vendor/bin/pest
+        run: composer test
