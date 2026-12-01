@@ -22,7 +22,7 @@ jobs:
         with:
           php-version: "8.3"
           extensions: bcmath, curl, dom, fileinfo, intl, mbstring, pdo_sqlite, sqlite3, xml, zip
-          tools: composer, pint
+          tools: composer, pint, phpstan
           coverage: none
 
       - name: Restaurar caché de Composer
@@ -46,8 +46,11 @@ jobs:
           fi
           php artisan key:generate --force
 
-      - name: Análisis estático con Laravel Pint
+      - name: Verificar formato con Laravel Pint
         run: pint --test
+
+      - name: Análisis estático con PHPStan
+        run: phpstan analyse app --level=0 --no-progress
 
       - name: Ejecutar pruebas unitarias
         env:
