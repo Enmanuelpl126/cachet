@@ -49,9 +49,16 @@ jobs:
       - name: Análisis estático con Laravel Pint
         run: pint --test
 
-      - name: Ejecutar pruebas
+      - name: Ejecutar pruebas unitarias
         env:
           APP_ENV: testing
           DB_CONNECTION: sqlite
           DB_DATABASE: ":memory:"
-        run: composer test
+        run: php artisan test --testsuite=Unit
+
+      - name: Ejecutar pruebas funcionales
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ":memory:"
+        run: php artisan test --testsuite=Feature
