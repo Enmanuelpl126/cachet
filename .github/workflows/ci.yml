@@ -1,6 +1,5 @@
-
+# Nombre visible del flujo de trabajo en la pestaña "Actions" de GitHub
 name: Cachet CI Pipeline
-
 
 on:
   push:
@@ -29,7 +28,14 @@ jobs:
           tools: composer, phpstan, pint
           coverage: none # Desactiva cobertura (Xdebug/PCOV) para mayor velocidad
 
-      # 3. Guarda y reutiliza paquetes descargados para acelerar futuras ejecuciones
+      # 3. Se instala Node.js para compilar los assets frontend (Vite) requeridos por las vistas
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # 4. Guarda y reutiliza paquetes descargados para acelerar futuras ejecuciones
       - name: Cache Composer dependencies
         uses: actions/cache@v4
         with:
@@ -38,19 +44,34 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-composer-
 
-      # 4. Instala las dependencias PHP definidas en composer.json / composer.lock
-      - name: Install dependencies
+      # 5. Instala las dependencias PHP definidas en composer.json / composer.lock
+      - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      # 5. Crea el archivo .env si no existe y genera la clave de seguridad de Laravel
+      # 6. Instala dependencias JS y compila los assets (evita error 500 de Vite manifest en vistas)
+      - name: Build frontend assets
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+            npm run build
+          elif [ -f package.json ]; then
+            npm install
+            npm run build
+          fi
+
+      # 7. Crea el archivo .env si no existe, genera APP_KEY y prepara la base de datos SQLite
       - name: Prepare environment file
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ":memory:"
         run: |
           if [ ! -f .env ] && [ -f .env.example ]; then
             cp .env.example .env
           fi
           php artisan key:generate --force || true
+          php artisan migrate --force || true
 
-      # 6. Ejecuta análisis estático (PHPStan) y revisión de estilo (Pint)
+      # 8. Ejecuta análisis estático (PHPStan) y revisión de estilo (Pint)
       - name: Static analysis and code style
         run: |
           if [ -d app ]; then
@@ -64,7 +85,7 @@ jobs:
             ./vendor/bin/pint --test
           fi
 
-      # 7. Ejecuta las pruebas automáticas usando una base de datos SQLite en memoria
+      # 9. Ejecuta las pruebas automáticas usando Pest y SQLite en memoria
       - name: Run unit and feature tests
         env:
           DB_CONNECTION: sqlite
