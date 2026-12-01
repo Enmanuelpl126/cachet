@@ -50,7 +50,7 @@ jobs:
         run: pint --test
 
       - name: Análisis estático con PHPStan
-        run: phpstan analyse app --level=0 --no-progress
+        run: phpstan analyse app --level=2 --no-progress
 
       - name: Ejecutar pruebas unitarias
         env:
