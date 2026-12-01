@@ -70,10 +70,10 @@ jobs:
           DB_CONNECTION: sqlite
           DB_DATABASE: ":memory:"
         run: |
-          if [ -f vendor/bin/phpunit ]; then
-            ./vendor/bin/phpunit
-          elif [ -f vendor/bin/pest ]; then
+          if [ -f vendor/bin/pest ]; then
             ./vendor/bin/pest
+          elif [ -f vendor/bin/phpunit ]; then
+            ./vendor/bin/phpunit
           else
             php artisan test
           fi
