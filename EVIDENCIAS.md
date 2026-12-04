@@ -1,4 +1,4 @@
-Este repositorio es un *fork* del proyecto original [Cachet](https://github.com/cachethq/cachet). Este documento tiene como objetivo dejar constancia de las mejoras implementadas en materia de Integración Continua (CI/CD), seguridad de la cadena de suministro y prácticas de confiabilidad (SRE) realizadas como parte del taller práctico.
+Este repositorio es un *fork* del proyecto original [Cachet](https://github.com/cachethq/cachet). Este documento tiene como objetivo dejar constancia de las mejoras implementadas en materia de Integración Continua (CI/CD), seguridad de la cadena de suministro y prácticas de confiabilidad (SRE) realizadas.
 
 > **Nota:** El código fuente principalEVIDENCIAS de Cachet se mantienen intactos para preservar la integridad del proyecto base.
 
