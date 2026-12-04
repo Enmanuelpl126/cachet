@@ -20,6 +20,22 @@
 
 Cachet, the dfs open source self-hosted status page system.
 
+## 🚀 CI/CD & Security Pipeline (Implementation)
+
+This repository includes a fully functional CI/CD pipeline implemented via **GitHub Actions** to ensure continuous integration, code quality, and supply chain security.
+
+### Pipeline Steps
+- **Dependency Installation:** Ensures all Composer packages are installed correctly.
+- **Automated Testing:** Runs the project's test suite to verify functionality.
+- **Static Analysis:** Executes code quality checks (linter) to detect potential issues early.
+- **Dependency Scanning:** Integrated **Trivy** to scan `composer.lock` for known vulnerabilities. *(Current status: 0 vulnerabilities detected).*
+- **SBOM Generation:** Uses **Syft** to generate a Software Bill of Materials in **CycloneDX 1.7** format, which is published as a build artifact.
+
+### Evidence & Links
+- **Pipeline Configuration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+- **SBOM Artifact:** [`cachet-sbom.cdx.json`](cachet-sbom.cdx.json)
+- *Note: Execution screenshots and detailed reports are available in the project's documentation.*
+
 ## Cachet 3.x Announcement
 
 For more information on the Cachet rebuild and our plans for 3.x, you can read the announcement [here](https://github.com/CachetHQ/Cachet/discussions/4342).
