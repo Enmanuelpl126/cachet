@@ -34,7 +34,6 @@ This repository includes a fully functional CI/CD pipeline implemented via **Git
 ### Evidence & Links
 - **Pipeline Configuration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - **SBOM Artifact:** [`cachet-sbom.cdx.json`](cachet-sbom.cdx.json)
-- *Note: Execution screenshots and detailed reports are available in the project's documentation.*
 
 ## Cachet 3.x Announcement
 
