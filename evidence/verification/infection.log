@@ -1,0 +1,37 @@
+Note: Pass `--log-verbosity=all` to log information about killed and errored mutants.
+Note: Pass `--debug` to log test-framework output.
+
+Escaped mutants:
+================
+
+1) C:\Users\Enmanuel\Documents\Universidad\Maestria Ciencias de la Computación\8- Curso Aspectos Avanzados de ISW\cachet 3.x\cachet\app\Providers\AppServiceProvider.php:48    [M] PublicVisibility [ID] 5fe92346e11eb9f7eed38e2f84e38dc5
+
+@@ @@
+         //
+         $this->bootRoute();
+     }
+-    public function bootRoute(): void
++    protected function bootRoute(): void
+     {
+         RateLimiter::for('api', function (Request $request) {
+             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+
+
+Timed Out mutants:
+==================
+
+1) C:\Users\Enmanuel\Documents\Universidad\Maestria Ciencias de la Computación\8- Curso Aspectos Avanzados de ISW\cachet 3.x\cachet\app\Models\User.php:54    [M] ArrayItemRemoval [ID] 6473b34e71176f4918fbd2bad466afc3
+
+@@ @@
+      */
+     protected function casts(): array
+     {
+-        return ['email_verified_at' => 'datetime', 'password' => 'hashed'];
++        return ['password' => 'hashed'];
+     }
+     public function canAccessPanel(Panel $panel): bool
+     {
+
+
+Skipped mutants:
+================

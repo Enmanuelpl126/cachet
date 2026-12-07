@@ -1,0 +1,16 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "timeout": 30,
+    "source": {
+        "directories": [
+            "app/Models",
+            "app/Providers"
+        ]
+    },
+    "logs": {
+        "text": "evidence/verification/infection.log"
+    },
+    "testFramework": "phpunit",
+    "testFrameworkOptions": "--testsuite=Unit",
+    "threads": 4
+}
