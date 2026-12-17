@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="C:\Users\Enmanuel\Documents\Universidad\Maestria Ciencias de la Computación\8- Curso Aspectos Avanzados de ISW\cachet 3.x\cachet\phpunit.xml" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.695672">
+    <testsuite name="Unit" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.695672">
+      <testsuite name="UserPropertyTest" file="User Property" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.695672">
+        <testcase name="Panel access is granted if and only if the generated role is admin" file="User Property::Panel access is granted if and only if the generated role is admin" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.682759"/>
+        <testcase name="Generated passwords are stored as verifiable hashes" file="User Property::Generated passwords are stored as verifiable hashes" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.688232"/>
+        <testcase name="Generated email verification dates are cast to date objects" file="User Property::Generated email verification dates are cast to date objects" class="UserPropertyTest" classname="UserPropertyTest" assertions="100" time="0.324681"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

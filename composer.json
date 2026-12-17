@@ -52,6 +52,9 @@
         "test": [
             "@php artisan test"
         ],
+        "test:properties": [
+            "@php artisan test --filter=UserPropertyTest"
+        ],
         "mutation": [
             "infection --threads=4"
         ],
