@@ -1,2 +1,0 @@
-/media/leidybell/Documentos/2026/Maestría/Cursos/Optativos/1 Aspectos Avanzados de ISW/Modulo 2/TALLER/cachet-3.x/cachet/app/Models/User.php:60                   UnusedFormalParameter  Avoid unused parameters such as '$panel'.
-/media/leidybell/Documentos/2026/Maestría/Cursos/Optativos/1 Aspectos Avanzados de ISW/Modulo 2/TALLER/cachet-3.x/cachet/app/Providers/AppServiceProvider.php:50  StaticAccess           Avoid using static access to class '\Illuminate\Support\Facades\RateLimiter' in method 'bootRoute'.
