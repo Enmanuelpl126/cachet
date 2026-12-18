@@ -1,5 +1,5 @@
 {
-    "$schema": "vendor/infection/infection/resources/schema.json",
+    "$schema": "../vendor/infection/infection/resources/schema.json",
     "timeout": 30,
     "source": {
         "directories": [
@@ -8,7 +8,10 @@
         ]
     },
     "logs": {
-        "text": "evidence/verification/infection.log"
+        "text": "../evidence/verification/infection.log"
+    },
+    "phpUnit": {
+        "configDir": ".."
     },
     "testFramework": "phpunit",
     "testFrameworkOptions": "--testsuite=Unit",

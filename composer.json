@@ -56,7 +56,7 @@
             "@php artisan test --filter=UserPropertyTest"
         ],
         "mutation": [
-            "infection --threads=4"
+            "infection --configuration=tests/infection.json5 --threads=4"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

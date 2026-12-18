@@ -35,7 +35,7 @@ Este repositorio es un *fork* de [Cachet 3.x](https://github.com/cachethq/cachet
 
 
 
-**Informe final (PDF):** pendiente de incorporar en [`docs/informe-final.pdf`](docs/informe-final.pdf).
+El informe de la asignatura acompaña este repositorio. Este README describe cómo reproducir las verificaciones disponibles en el código.
 
 ## Requisitos
 
@@ -69,6 +69,8 @@ php artisan key:generate --force
 
 En PowerShell, sustituya `cp` por `Copy-Item .env.example .env`. Si PHP no está en `PATH`, anteponga a cada comando la ruta completa a `php.exe`.
 
+Para ejecutar la aplicación localmente, configure una base de datos en `.env` (SQLite es una opción sencilla; cree `database/database.sqlite` y establezca `DB_CONNECTION=sqlite` y `DB_DATABASE=<ruta absoluta>`). Luego ejecute `php artisan migrate` y `php artisan serve`. Abra la URL que indique Artisan, normalmente `http://127.0.0.1:8000`. Para compilar los recursos de frontend, instale dependencias con `npm install` y ejecute `npm run build` (o `npm run dev` durante el desarrollo).
+
 ## Reproducir el análisis
 
 Ejecute los siguientes comandos desde la raíz del repositorio.
@@ -79,7 +81,7 @@ Ejecute los siguientes comandos desde la raíz del repositorio.
 composer install --no-interaction --prefer-dist --no-progress
 ```
 
-Las pruebas basadas en propiedades con Eris se encuentran en [`tests/Unit/UserPropertyTest.php`](tests/Unit/UserPropertyTest.php). Para ejecutarlas en PowerShell:
+Las pruebas basadas en propiedades (PBT) usan Eris y están en [`tests/Unit/UserPropertyTest.php`](tests/Unit/UserPropertyTest.php). En vez de comprobar solo ejemplos elegidos a mano, los generadores producen múltiples entradas para verificar invariantes: que solo administradores accedan al panel, que las contraseñas se almacenen como hashes verificables y que las fechas de verificación se conviertan en objetos de fecha. PHPUnit define el entorno de prueba con SQLite en memoria, así que no se necesita una base de datos persistente. Desde la raíz del proyecto:
 
 ```powershell
 $env:APP_ENV="testing"
@@ -88,7 +90,9 @@ $env:DB_DATABASE=":memory:"
 composer test:properties
 ```
 
-La configuración de PHPUnit guarda automáticamente el resultado en [`evidence/verification/property-tests.xml`](evidence/verification/property-tests.xml), junto al reporte de Infection. Por tanto, también se genera al ejecutar directamente `php artisan test --filter=UserPropertyTest`.
+El comando ejecuta `php artisan test --filter=UserPropertyTest`. Para ejecutar toda la suite unitaria, incluidas las pruebas de ejemplo relacionadas, use `php artisan test --testsuite=Unit`; para la suite funcional use `php artisan test --testsuite=Feature`; para ambas, `composer test`. Eris puede reducir una entrada que falla hasta encontrar un contraejemplo más pequeño. Un fallo se muestra en la salida de PHPUnit; revise también el XML JUnit generado para inspeccionar el resultado de la ejecución.
+
+La configuración de PHPUnit escribe el reporte JUnit en [`evidence/verification/property-tests.xml`](evidence/verification/property-tests.xml) al correr las pruebas.
 
 ### Ejecutar análisis estático
 
@@ -103,13 +107,19 @@ php ./vendor/bin/phpstan analyse app --level=2 --no-progress
 composer mutation
 ```
 
-Para mostrar las mutaciones generadas durante la ejecución:
+Infection modifica temporalmente expresiones de producción (por ejemplo, invierte una condición o altera un valor) y vuelve a ejecutar las pruebas pertinentes. Una prueba que detecta el cambio mata el mutante; un mutante que no causa fallo escapa, y uno que excede el tiempo configurado queda inconcluso. La configuración analiza `app/Models` y `app/Providers`, ejecuta la suite `Unit`, aplica cuatro procesos en paralelo y establece un timeout de 30 segundos. Ejecute desde la raíz:
 
 ```bash
-php vendor/infection/infection/bin/infection --threads=4 --show-mutations=max
+composer mutation
 ```
 
-El resultado se registra en [`evidence/verification/infection.log`](evidence/verification/infection.log) y se resume en [`evidence/verification/summary.md`](evidence/verification/summary.md).
+Para inspeccionar los cambios mutados durante la ejecución:
+
+```bash
+& 'C:\Users\Enmanuel\Downloads\Compressed\php-8.3.37\php.exe' vendor\infection\infection\bin\infection --configuration=tests/infection.json5 --threads=4 --show-mutations=max
+```
+
+El resultado detallado se registra en [`evidence/verification/infection.log`](evidence/verification/infection.log); las cifras documentadas se resumen en [`evidence/verification/summary.md`](evidence/verification/summary.md). En la ejecución registrada se generaron 10 mutantes: 8 eliminados por pruebas, 1 escapado y 1 con timeout. El timeout no es un mutante eliminado. Infection puede devolver un código distinto de cero cuando hay mutantes escapados o inconclusos; esto representa un hallazgo del análisis.
 
 ### Ejecutar el escaneo de seguridad y generar el SBOM
 
@@ -170,7 +180,7 @@ La línea base corresponde a una ejecución inicial que detectó un mutante esca
 - Evidencia del pipeline y SBOM: [`evidence/pipeline/`](evidence/pipeline/)
 - Registro académico completo: [`EVIDENCIAS.md`](EVIDENCIAS.md)
 
-Las carpetas `docs/security/`, `docs/slo/`, `scripts/` y `docs/architecture/adr-*` deben completarse con los modelos, SLI/SLO, ADR y scripts del informe antes de la entrega final.
+Los diagramas de arquitectura disponibles son material editable; la carpeta no contiene actualmente modelos de amenazas, ADR ni scripts de SLI/SLO.
 
 ## SLI y SLO propuestos
 
@@ -179,7 +189,7 @@ Las carpetas `docs/security/`, `docs/slo/`, `scripts/` y `docs/architecture/adr-
 - **Error budget:** 0,1 % de solicitudes, aproximadamente 43,2 minutos por mes.
 - **Medición:** promedio móvil de respuestas exitosas dividido por todas las respuestas válidas observadas en el periodo.
 
-La definición formal y el cálculo reproducible deben mantenerse en [`docs/slo/`](docs/slo/).
+Esta es una propuesta de objetivo, no una medición operativa incluida en el repositorio. Para medirlo se necesitan registros de solicitudes y un procedimiento de cálculo con una ventana definida.
 
 ## Métricas DORA
 
@@ -207,7 +217,7 @@ Consulte [los fundamentos de la seguridad del proyecto](SECURITY.md) antes de re
 | Capturas del pipeline | [`evidence/pipeline/`](evidence/pipeline/) |
 | SBOM CycloneDX 1.7 | [`evidence/pipeline/cachet-sbom.cdx.json`](evidence/pipeline/cachet-sbom.cdx.json) |
 
-El informe PDF solicitado aún no está incluido. Cuando se agregue en `docs/informe-final.pdf`, el enlace de la sección [Curso](#curso) apuntará a ese archivo.
+El archivo PDF del informe no forma parte de este repositorio.
 
 ## Declaración de uso de IA
 
