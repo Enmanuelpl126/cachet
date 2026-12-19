@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="C:\Users\Enmanuel\Documents\Universidad\Maestria Ciencias de la Computación\8- Curso Aspectos Avanzados de ISW\cachet 3.x\cachet\phpunit.xml" tests="9" assertions="509" errors="0" failures="0" skipped="0" time="2.454080">
-    <testsuite name="Unit" tests="9" assertions="509" errors="0" failures="0" skipped="0" time="2.454080">
-      <testsuite name="AppServiceProviderTest" file="App Service Provider" tests="2" assertions="5" errors="0" failures="0" skipped="0" time="1.177612">
-        <testcase name="Api rate limit uses sixty attempts per minute and the request ip" file="App Service Provider::Api rate limit uses sixty attempts per minute and the request ip" class="AppServiceProviderTest" classname="AppServiceProviderTest" assertions="4" time="0.783725"/>
-        <testcase name="Api rate limit uses the authenticated user id when available" file="App Service Provider::Api rate limit uses the authenticated user id when available" class="AppServiceProviderTest" classname="AppServiceProviderTest" assertions="1" time="0.393887"/>
-      </testsuite>
-      <testsuite name="UserPropertyTest" file="User Property" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.260129">
-        <testcase name="Panel access is granted if and only if the generated role is admin" file="User Property::Panel access is granted if and only if the generated role is admin" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.391290"/>
-        <testcase name="Generated passwords are stored as verifiable hashes" file="User Property::Generated passwords are stored as verifiable hashes" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.519645"/>
-        <testcase name="Generated email verification dates are cast to date objects" file="User Property::Generated email verification dates are cast to date objects" class="UserPropertyTest" classname="UserPropertyTest" assertions="100" time="0.349194"/>
-      </testsuite>
-      <testsuite name="UserTest" file="User" tests="4" assertions="4" errors="0" failures="0" skipped="0" time="0.016340">
-        <testcase name="It identifies an admin user" file="User::It identifies an admin user" class="UserTest" classname="UserTest" assertions="1" time="0.009631"/>
-        <testcase name="It identifies a non admin user" file="User::It identifies a non admin user" class="UserTest" classname="UserTest" assertions="1" time="0.002275"/>
-        <testcase name="It allows an admin to access the panel" file="User::It allows an admin to access the panel" class="UserTest" classname="UserTest" assertions="1" time="0.002004"/>
-        <testcase name="It denies a non admin access to the panel" file="User::It denies a non admin access to the panel" class="UserTest" classname="UserTest" assertions="1" time="0.002429"/>
+  <testsuite name="C:\Users\Enmanuel\Documents\Universidad\Maestria Ciencias de la Computación\8- Curso Aspectos Avanzados de ISW\cachet 3.x\cachet\phpunit.xml" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.746301">
+    <testsuite name="Unit" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.746301">
+      <testsuite name="UserPropertyTest" file="User Property" tests="3" assertions="500" errors="0" failures="0" skipped="0" time="1.746301">
+        <testcase name="Panel access is granted if and only if the generated role is admin" file="User Property::Panel access is granted if and only if the generated role is admin" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.868600"/>
+        <testcase name="Generated passwords are stored as verifiable hashes" file="User Property::Generated passwords are stored as verifiable hashes" class="UserPropertyTest" classname="UserPropertyTest" assertions="200" time="0.647059"/>
+        <testcase name="Generated email verification dates are cast to date objects" file="User Property::Generated email verification dates are cast to date objects" class="UserPropertyTest" classname="UserPropertyTest" assertions="100" time="0.230643"/>
       </testsuite>
     </testsuite>
   </testsuite>

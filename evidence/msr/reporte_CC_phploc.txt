@@ -1,30 +1,30 @@
 phploc 7.0.2 by Sebastian Bergmann.
 
 Directories                                         11
-Files                                               38
+Files                                               40
 
 Size
-  Lines of Code (LOC)                             2629
-  Comment Lines of Code (CLOC)                    1258 (47.85%)
-  Non-Comment Lines of Code (NCLOC)               1371 (52.15%)
-  Logical Lines of Code (LLOC)                     124 (4.72%)
-    Classes                                         13 (10.48%)
-      Average Class Length                           2
+  Lines of Code (LOC)                             2724
+  Comment Lines of Code (CLOC)                    1247 (45.78%)
+  Non-Comment Lines of Code (NCLOC)               1477 (54.22%)
+  Logical Lines of Code (LLOC)                     156 (5.73%)
+    Classes                                         49 (31.41%)
+      Average Class Length                           5
         Minimum Class Length                         0
-        Maximum Class Length                         5
-      Average Method Length                          0
+        Maximum Class Length                        14
+      Average Method Length                          2
         Minimum Method Length                        0
-        Maximum Method Length                        1
-      Average Methods Per Class                      1
+        Maximum Method Length                        6
+      Average Methods Per Class                      2
         Minimum Methods Per Class                    0
-        Maximum Methods Per Class                    3
-    Functions                                       81 (65.32%)
+        Maximum Methods Per Class                    4
+    Functions                                       81 (51.92%)
       Average Function Length                        2
-    Not in classes or functions                     30 (24.19%)
+    Not in classes or functions                     26 (16.67%)
 
 Cyclomatic Complexity
-  Average Complexity per LLOC                     0.07
-  Average Complexity per Class                    1.50
+  Average Complexity per LLOC                     0.05
+  Average Complexity per Class                    1.33
     Minimum Class Complexity                      1.00
     Maximum Class Complexity                      3.00
   Average Complexity per Method                   1.00
@@ -36,35 +36,35 @@ Dependencies
     Global Constants                                 0 (0.00%)
     Global Variables                                 0 (0.00%)
     Super-Global Variables                           0 (0.00%)
-  Attribute Accesses                                 3
-    Non-Static                                       2 (66.67%)
-    Static                                           1 (33.33%)
-  Method Calls                                     133
-    Non-Static                                     100 (75.19%)
-    Static                                          33 (24.81%)
+  Attribute Accesses                                17
+    Non-Static                                      16 (94.12%)
+    Static                                           1 (5.88%)
+  Method Calls                                     170
+    Non-Static                                     113 (66.47%)
+    Static                                          57 (33.53%)
 
 Structure
   Namespaces                                         6
   Interfaces                                         0
   Traits                                             0
-  Classes                                            6
-    Abstract Classes                                 2 (33.33%)
-    Concrete Classes                                 4 (66.67%)
-      Final Classes                                  0 (0.00%)
-      Non-Final Classes                              4 (100.00%)
-  Methods                                            9
+  Classes                                            9
+    Abstract Classes                                 2 (22.22%)
+    Concrete Classes                                 7 (77.78%)
+      Final Classes                                  3 (42.86%)
+      Non-Final Classes                              4 (57.14%)
+  Methods                                           18
     Scope
-      Non-Static Methods                             9 (100.00%)
+      Non-Static Methods                            18 (100.00%)
       Static Methods                                 0 (0.00%)
     Visibility
-      Public Methods                                 8 (88.89%)
-      Protected Methods                              1 (11.11%)
+      Public Methods                                17 (94.44%)
+      Protected Methods                              1 (5.56%)
       Private Methods                                0 (0.00%)
-  Functions                                         31
-    Named Functions                                 14 (45.16%)
-    Anonymous Functions                             17 (54.84%)
-  Constants                                          2
-    Global Constants                                 1 (50.00%)
-    Class Constants                                  1 (50.00%)
+  Functions                                         34
+    Named Functions                                 14 (41.18%)
+    Anonymous Functions                             20 (58.82%)
+  Constants                                          1
+    Global Constants                                 0 (0.00%)
+    Class Constants                                  1 (100.00%)
       Public Constants                               1 (100.00%)
       Non-Public Constants                           0 (0.00%)

@@ -20,8 +20,8 @@ git shortlog -sn --since="$desde" --until="$hasta" \
 
 echo "Generando reporte_CC_phploc.txt..."
 if [[ -f phploc.phar ]]; then
-  php phploc.phar --exclude vendor --exclude node_modules --exclude storage \
-    --exclude public --exclude bootstrap/cache . > "$salida/reporte_CC_phploc.txt" || estado=1
+  command php phploc.phar --exclude vendor --exclude node_modules --exclude storage \
+    --exclude public --exclude bootstrap/cache --exclude .git . > "$salida/reporte_CC_phploc.txt" || estado=1
 else
   echo "Falta phploc.phar en la raíz." >&2
   estado=1

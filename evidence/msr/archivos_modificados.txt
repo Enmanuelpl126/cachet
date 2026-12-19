@@ -19,7 +19,6 @@
       6 config/sanctum.php
       5 tests/TestCase.php
       5 tests/Pest.php
-      5 .env.example
       5 database/seeders/DatabaseSeeder.php
       5 database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php
       5 database/migrations/2019_08_19_000000_create_failed_jobs_table.php
@@ -30,12 +29,12 @@
       5 config/session.php
       5 config/cors.php
       5 app/Console/Commands/DemoSeederCommand.php
+      5 .env.example
       4 public/index.php
       4 package.json
       4 bootstrap/providers.php
       4 app/Http/Middleware/RedirectIfAuthenticated.php
       4 app/Http/Kernel.php
-      3 TRADEMARKS.md
       3 tests/Unit/ExampleTest.php
       3 tests/Feature/SmokeTest.php
       3 tests/Feature/ExampleTest.php
@@ -47,8 +46,6 @@
       3 public/mix-manifest.json
       3 public/dist/js/all.js
       3 phpunit.xml
-      3 .gitignore
-      3 .github/workflows/composer-compatibility.yml
       3 database/migrations/2025_01_18_114012_create_sessions_table.php
       3 database/migrations/2025_01_18_114009_create_cache_table.php
       3 database/migrations/2025_01_08_212035_create_sessions_table.php
@@ -70,6 +67,9 @@
       3 app/Console/Kernel.php
       3 app/Bus/Handlers/Commands/Incident/UpdateIncidentCommandHandler.php
       3 app/Bus/Handlers/Commands/Incident/CreateIncidentCommandHandler.php
+      3 TRADEMARKS.md
+      3 .gitignore
+      3 .github/workflows/composer-compatibility.yml
       2 yarn.lock
       2 webpack.mix.js
       2 vite.config.js
@@ -102,19 +102,17 @@
       2 public/dist/css/dashboard/dashboard.css
       2 public/dist/css/app.css
       2 package-lock.json
-      2 .github/workflows/transfer-issues.yml
-      2 .github/workflows/run-tests.yml
-      2 .github/CONTRIBUTING.md
-      2 config/.gitkeep
       2 config/concurrency.php
+      2 config/.gitkeep
       2 artisan
       2 app/Providers/RepositoryServiceProvider.php
       2 app/Http/Controllers/StatusPageController.php
       2 app/Composers/AppComposer.php
+      2 .github/workflows/transfer-issues.yml
+      2 .github/workflows/run-tests.yml
+      2 .github/CONTRIBUTING.md
       2 .agents/setup
       2 .agents/resume
-      1 VERSION
-      1 .travis.yml
       1 tests/TestListener.php
       1 tests/SmokeTest.php
       1 tests/Providers/RouteServiceProviderTest.php
@@ -232,16 +230,16 @@
       1 tests/Bus/Commands/Invite/ClaimInviteCommandTest.php
       1 tests/Bus/Commands/IncidentUpdate/UpdateIncidentUpdateCommandTest.php
       1 tests/Bus/Commands/IncidentUpdate/RemoveIncidentUpdateCommandTest.php
-      1 tests/Bus/Commands/Incident/UpdateIncidentCommandTest.php
       1 tests/Bus/Commands/IncidentUpdate/CreateIncidentUpdateCommandTest.php
       1 tests/Bus/Commands/IncidentUpdate/AbstractIncidentUpdateCommandTest.php
+      1 tests/Bus/Commands/Incident/UpdateIncidentCommandTest.php
       1 tests/Bus/Commands/Incident/RemoveIncidentCommandTest.php
       1 tests/Bus/Commands/Incident/CreateIncidentCommandTest.php
-      1 tests/Bus/Commands/Component/UpdateComponentCommandTest.php
-      1 tests/Bus/Commands/Component/RemoveComponentCommandTest.php
       1 tests/Bus/Commands/ComponentGroup/UpdateComponentGroupCommandTest.php
       1 tests/Bus/Commands/ComponentGroup/RemoveComponentGroupCommandTest.php
       1 tests/Bus/Commands/ComponentGroup/CreateComponentGroupCommandTest.php
+      1 tests/Bus/Commands/Component/UpdateComponentCommandTest.php
+      1 tests/Bus/Commands/Component/RemoveComponentCommandTest.php
       1 tests/Bus/Commands/Component/CreateComponentCommandTest.php
       1 tests/Bus/Commands/CommandExistenceTest.php
       1 tests/Api/SubscriberTest.php
@@ -258,14 +256,13 @@
       1 tests/AnalysisTest.php
       1 tests/AbstractTestCase.php
       1 storage/pail/.gitignore
-      1 storage/.gitignore
       1 storage/framework/testing/.gitignore
       1 storage/framework/.gitignore
       1 storage/debugbar/.gitignore
       1 storage/app/public/.gitignore
       1 storage/app/.gitignore
+      1 storage/.gitignore
       1 server.php
-      1 SECURITY.md
       1 routes/middleware.php
       1 resources/views/vendor/pagination/simple-default.blade.php
       1 resources/views/vendor/pagination/simple-bootstrap-4.blade.php
@@ -329,7 +326,6 @@
       1 resources/views/layout/dashboard.blade.php
       1 resources/views/layout/clean.blade.php
       1 resources/views/index.blade.php
-      1 resources/views/.gitkeep
       1 resources/views/errors/maintenance.blade.php
       1 resources/views/errors/layout.blade.php
       1 resources/views/errors/illustrated-layout.blade.php
@@ -386,6 +382,7 @@
       1 resources/views/dashboard/components/add.blade.php
       1 resources/views/auth/two-factor-auth.blade.php
       1 resources/views/auth/login.blade.php
+      1 resources/views/.gitkeep
       1 resources/lang/zu-ZA/validation.php
       1 resources/lang/zu-ZA/setup.php
       1 resources/lang/zu-ZA/pagination.php
@@ -407,6 +404,12 @@
       1 resources/lang/zh-CN/forms.php
       1 resources/lang/zh-CN/dashboard.php
       1 resources/lang/zh-CN/cachet.php
+      1 resources/lang/vi/validation.php
+      1 resources/lang/vi/setup.php
+      1 resources/lang/vi/pagination.php
+      1 resources/lang/vi/forms.php
+      1 resources/lang/vi/dashboard.php
+      1 resources/lang/vi/cachet.php
       1 resources/lang/vi-VN/validation.php
       1 resources/lang/vi-VN/setup.php
       1 resources/lang/vi-VN/pagination.php
@@ -414,13 +417,12 @@
       1 resources/lang/vi-VN/forms.php
       1 resources/lang/vi-VN/dashboard.php
       1 resources/lang/vi-VN/cachet.php
-      1 resources/lang/vi/validation.php
-      1 resources/lang/vi/setup.php
-      1 resources/lang/vi/pagination.php
-      1 resources/lang/vi/forms.php
-      1 resources/lang/vi/dashboard.php
-      1 resources/lang/vi/cachet.php
       1 resources/lang/uk/validation.php
+      1 resources/lang/uk/setup.php
+      1 resources/lang/uk/pagination.php
+      1 resources/lang/uk/forms.php
+      1 resources/lang/uk/dashboard.php
+      1 resources/lang/uk/cachet.php
       1 resources/lang/uk-UA/validation.php
       1 resources/lang/uk-UA/setup.php
       1 resources/lang/uk-UA/pagination.php
@@ -428,12 +430,12 @@
       1 resources/lang/uk-UA/forms.php
       1 resources/lang/uk-UA/dashboard.php
       1 resources/lang/uk-UA/cachet.php
-      1 resources/lang/uk/setup.php
-      1 resources/lang/uk/pagination.php
-      1 resources/lang/uk/forms.php
-      1 resources/lang/uk/dashboard.php
-      1 resources/lang/uk/cachet.php
       1 resources/lang/tr/validation.php
+      1 resources/lang/tr/setup.php
+      1 resources/lang/tr/pagination.php
+      1 resources/lang/tr/forms.php
+      1 resources/lang/tr/dashboard.php
+      1 resources/lang/tr/cachet.php
       1 resources/lang/tr-TR/validation.php
       1 resources/lang/tr-TR/setup.php
       1 resources/lang/tr-TR/pagination.php
@@ -441,11 +443,6 @@
       1 resources/lang/tr-TR/forms.php
       1 resources/lang/tr-TR/dashboard.php
       1 resources/lang/tr-TR/cachet.php
-      1 resources/lang/tr/setup.php
-      1 resources/lang/tr/pagination.php
-      1 resources/lang/tr/forms.php
-      1 resources/lang/tr/dashboard.php
-      1 resources/lang/tr/cachet.php
       1 resources/lang/th-TH/validation.php
       1 resources/lang/th-TH/setup.php
       1 resources/lang/th-TH/pagination.php
@@ -488,6 +485,10 @@
       1 resources/lang/sl-SI/cachet.php
       1 resources/lang/ru/validation.php
       1 resources/lang/ru/setup.php
+      1 resources/lang/ru/pagination.php
+      1 resources/lang/ru/forms.php
+      1 resources/lang/ru/dashboard.php
+      1 resources/lang/ru/cachet.php
       1 resources/lang/ru-RU/validation.php
       1 resources/lang/ru-RU/setup.php
       1 resources/lang/ru-RU/pagination.php
@@ -495,12 +496,12 @@
       1 resources/lang/ru-RU/forms.php
       1 resources/lang/ru-RU/dashboard.php
       1 resources/lang/ru-RU/cachet.php
-      1 resources/lang/ru/pagination.php
-      1 resources/lang/ru/forms.php
-      1 resources/lang/ru/dashboard.php
-      1 resources/lang/ru/cachet.php
       1 resources/lang/ro/validation.php
       1 resources/lang/ro/setup.php
+      1 resources/lang/ro/pagination.php
+      1 resources/lang/ro/forms.php
+      1 resources/lang/ro/dashboard.php
+      1 resources/lang/ro/cachet.php
       1 resources/lang/ro-RO/validation.php
       1 resources/lang/ro-RO/setup.php
       1 resources/lang/ro-RO/pagination.php
@@ -508,10 +509,6 @@
       1 resources/lang/ro-RO/forms.php
       1 resources/lang/ro-RO/dashboard.php
       1 resources/lang/ro-RO/cachet.php
-      1 resources/lang/ro/pagination.php
-      1 resources/lang/ro/forms.php
-      1 resources/lang/ro/dashboard.php
-      1 resources/lang/ro/cachet.php
       1 resources/lang/pt-PT/validation.php
       1 resources/lang/pt-PT/setup.php
       1 resources/lang/pt-PT/pagination.php
@@ -528,6 +525,10 @@
       1 resources/lang/pt-BR/cachet.php
       1 resources/lang/pl/validation.php
       1 resources/lang/pl/setup.php
+      1 resources/lang/pl/pagination.php
+      1 resources/lang/pl/forms.php
+      1 resources/lang/pl/dashboard.php
+      1 resources/lang/pl/cachet.php
       1 resources/lang/pl-PL/validation.php
       1 resources/lang/pl-PL/setup.php
       1 resources/lang/pl-PL/pagination.php
@@ -535,13 +536,12 @@
       1 resources/lang/pl-PL/forms.php
       1 resources/lang/pl-PL/dashboard.php
       1 resources/lang/pl-PL/cachet.php
-      1 resources/lang/pl/pagination.php
-      1 resources/lang/pl/forms.php
-      1 resources/lang/pl/dashboard.php
-      1 resources/lang/pl/cachet.php
       1 resources/lang/no/validation.php
       1 resources/lang/no/setup.php
       1 resources/lang/no/pagination.php
+      1 resources/lang/no/forms.php
+      1 resources/lang/no/dashboard.php
+      1 resources/lang/no/cachet.php
       1 resources/lang/no-NO/validation.php
       1 resources/lang/no-NO/setup.php
       1 resources/lang/no-NO/pagination.php
@@ -549,12 +549,12 @@
       1 resources/lang/no-NO/forms.php
       1 resources/lang/no-NO/dashboard.php
       1 resources/lang/no-NO/cachet.php
-      1 resources/lang/no/forms.php
-      1 resources/lang/no/dashboard.php
-      1 resources/lang/no/cachet.php
       1 resources/lang/nl/validation.php
       1 resources/lang/nl/setup.php
       1 resources/lang/nl/pagination.php
+      1 resources/lang/nl/forms.php
+      1 resources/lang/nl/dashboard.php
+      1 resources/lang/nl/cachet.php
       1 resources/lang/nl-NL/validation.php
       1 resources/lang/nl-NL/setup.php
       1 resources/lang/nl-NL/pagination.php
@@ -562,9 +562,6 @@
       1 resources/lang/nl-NL/forms.php
       1 resources/lang/nl-NL/dashboard.php
       1 resources/lang/nl-NL/cachet.php
-      1 resources/lang/nl/forms.php
-      1 resources/lang/nl/dashboard.php
-      1 resources/lang/nl/cachet.php
       1 resources/lang/mn-MN/validation.php
       1 resources/lang/mn-MN/setup.php
       1 resources/lang/mn-MN/pagination.php
@@ -575,6 +572,9 @@
       1 resources/lang/ko/validation.php
       1 resources/lang/ko/setup.php
       1 resources/lang/ko/pagination.php
+      1 resources/lang/ko/forms.php
+      1 resources/lang/ko/dashboard.php
+      1 resources/lang/ko/cachet.php
       1 resources/lang/ko-KR/validation.php
       1 resources/lang/ko-KR/setup.php
       1 resources/lang/ko-KR/pagination.php
@@ -582,12 +582,12 @@
       1 resources/lang/ko-KR/forms.php
       1 resources/lang/ko-KR/dashboard.php
       1 resources/lang/ko-KR/cachet.php
-      1 resources/lang/ko/forms.php
-      1 resources/lang/ko/dashboard.php
-      1 resources/lang/ko/cachet.php
       1 resources/lang/ja/validation.php
       1 resources/lang/ja/setup.php
       1 resources/lang/ja/pagination.php
+      1 resources/lang/ja/forms.php
+      1 resources/lang/ja/dashboard.php
+      1 resources/lang/ja/cachet.php
       1 resources/lang/ja-JP/validation.php
       1 resources/lang/ja-JP/setup.php
       1 resources/lang/ja-JP/pagination.php
@@ -595,12 +595,12 @@
       1 resources/lang/ja-JP/forms.php
       1 resources/lang/ja-JP/dashboard.php
       1 resources/lang/ja-JP/cachet.php
-      1 resources/lang/ja/forms.php
-      1 resources/lang/ja/dashboard.php
-      1 resources/lang/ja/cachet.php
       1 resources/lang/it/validation.php
       1 resources/lang/it/setup.php
       1 resources/lang/it/pagination.php
+      1 resources/lang/it/forms.php
+      1 resources/lang/it/dashboard.php
+      1 resources/lang/it/cachet.php
       1 resources/lang/it-IT/validation.php
       1 resources/lang/it-IT/setup.php
       1 resources/lang/it-IT/pagination.php
@@ -608,12 +608,12 @@
       1 resources/lang/it-IT/forms.php
       1 resources/lang/it-IT/dashboard.php
       1 resources/lang/it-IT/cachet.php
-      1 resources/lang/it/forms.php
-      1 resources/lang/it/dashboard.php
-      1 resources/lang/it/cachet.php
       1 resources/lang/id/validation.php
       1 resources/lang/id/setup.php
       1 resources/lang/id/pagination.php
+      1 resources/lang/id/forms.php
+      1 resources/lang/id/dashboard.php
+      1 resources/lang/id/cachet.php
       1 resources/lang/id-ID/validation.php
       1 resources/lang/id-ID/setup.php
       1 resources/lang/id-ID/pagination.php
@@ -621,12 +621,12 @@
       1 resources/lang/id-ID/forms.php
       1 resources/lang/id-ID/dashboard.php
       1 resources/lang/id-ID/cachet.php
-      1 resources/lang/id/forms.php
-      1 resources/lang/id/dashboard.php
-      1 resources/lang/id/cachet.php
       1 resources/lang/hu/validation.php
       1 resources/lang/hu/setup.php
       1 resources/lang/hu/pagination.php
+      1 resources/lang/hu/forms.php
+      1 resources/lang/hu/dashboard.php
+      1 resources/lang/hu/cachet.php
       1 resources/lang/hu-HU/validation.php
       1 resources/lang/hu-HU/setup.php
       1 resources/lang/hu-HU/pagination.php
@@ -634,12 +634,12 @@
       1 resources/lang/hu-HU/forms.php
       1 resources/lang/hu-HU/dashboard.php
       1 resources/lang/hu-HU/cachet.php
-      1 resources/lang/hu/forms.php
-      1 resources/lang/hu/dashboard.php
-      1 resources/lang/hu/cachet.php
       1 resources/lang/he/validation.php
       1 resources/lang/he/setup.php
       1 resources/lang/he/pagination.php
+      1 resources/lang/he/forms.php
+      1 resources/lang/he/dashboard.php
+      1 resources/lang/he/cachet.php
       1 resources/lang/he-IL/validation.php
       1 resources/lang/he-IL/setup.php
       1 resources/lang/he-IL/pagination.php
@@ -647,12 +647,12 @@
       1 resources/lang/he-IL/forms.php
       1 resources/lang/he-IL/dashboard.php
       1 resources/lang/he-IL/cachet.php
-      1 resources/lang/he/forms.php
-      1 resources/lang/he/dashboard.php
-      1 resources/lang/he/cachet.php
       1 resources/lang/fr/validation.php
       1 resources/lang/fr/setup.php
       1 resources/lang/fr/pagination.php
+      1 resources/lang/fr/forms.php
+      1 resources/lang/fr/dashboard.php
+      1 resources/lang/fr/cachet.php
       1 resources/lang/fr-FR/validation.php
       1 resources/lang/fr-FR/setup.php
       1 resources/lang/fr-FR/pagination.php
@@ -660,13 +660,12 @@
       1 resources/lang/fr-FR/forms.php
       1 resources/lang/fr-FR/dashboard.php
       1 resources/lang/fr-FR/cachet.php
-      1 resources/lang/fr/forms.php
-      1 resources/lang/fr/dashboard.php
-      1 resources/lang/fr/cachet.php
       1 resources/lang/fi/validation.php
       1 resources/lang/fi/setup.php
       1 resources/lang/fi/pagination.php
       1 resources/lang/fi/forms.php
+      1 resources/lang/fi/dashboard.php
+      1 resources/lang/fi/cachet.php
       1 resources/lang/fi-FI/validation.php
       1 resources/lang/fi-FI/setup.php
       1 resources/lang/fi-FI/pagination.php
@@ -674,11 +673,12 @@
       1 resources/lang/fi-FI/forms.php
       1 resources/lang/fi-FI/dashboard.php
       1 resources/lang/fi-FI/cachet.php
-      1 resources/lang/fi/dashboard.php
-      1 resources/lang/fi/cachet.php
       1 resources/lang/fa/validation.php
       1 resources/lang/fa/setup.php
       1 resources/lang/fa/pagination.php
+      1 resources/lang/fa/forms.php
+      1 resources/lang/fa/dashboard.php
+      1 resources/lang/fa/cachet.php
       1 resources/lang/fa-IR/validation.php
       1 resources/lang/fa-IR/setup.php
       1 resources/lang/fa-IR/pagination.php
@@ -686,9 +686,6 @@
       1 resources/lang/fa-IR/forms.php
       1 resources/lang/fa-IR/dashboard.php
       1 resources/lang/fa-IR/cachet.php
-      1 resources/lang/fa/forms.php
-      1 resources/lang/fa/dashboard.php
-      1 resources/lang/fa/cachet.php
       1 resources/lang/et-EE/validation.php
       1 resources/lang/et-EE/setup.php
       1 resources/lang/et-EE/pagination.php
@@ -700,6 +697,8 @@
       1 resources/lang/es/setup.php
       1 resources/lang/es/pagination.php
       1 resources/lang/es/forms.php
+      1 resources/lang/es/dashboard.php
+      1 resources/lang/es/cachet.php
       1 resources/lang/es-ES/validation.php
       1 resources/lang/es-ES/setup.php
       1 resources/lang/es-ES/pagination.php
@@ -707,9 +706,13 @@
       1 resources/lang/es-ES/forms.php
       1 resources/lang/es-ES/dashboard.php
       1 resources/lang/es-ES/cachet.php
-      1 resources/lang/es/dashboard.php
-      1 resources/lang/es/cachet.php
       1 resources/lang/en/validation.php
+      1 resources/lang/en/setup.php
+      1 resources/lang/en/pagination.php
+      1 resources/lang/en/notifications.php
+      1 resources/lang/en/forms.php
+      1 resources/lang/en/dashboard.php
+      1 resources/lang/en/cachet.php
       1 resources/lang/en-US/validation.php
       1 resources/lang/en-US/setup.php
       1 resources/lang/en-US/pagination.php
@@ -724,15 +727,12 @@
       1 resources/lang/en-UD/forms.php
       1 resources/lang/en-UD/dashboard.php
       1 resources/lang/en-UD/cachet.php
-      1 resources/lang/en/setup.php
-      1 resources/lang/en/pagination.php
-      1 resources/lang/en/notifications.php
-      1 resources/lang/en/forms.php
-      1 resources/lang/en/dashboard.php
-      1 resources/lang/en/cachet.php
       1 resources/lang/el/validation.php
       1 resources/lang/el/setup.php
       1 resources/lang/el/pagination.php
+      1 resources/lang/el/forms.php
+      1 resources/lang/el/dashboard.php
+      1 resources/lang/el/cachet.php
       1 resources/lang/el-GR/validation.php
       1 resources/lang/el-GR/setup.php
       1 resources/lang/el-GR/pagination.php
@@ -740,24 +740,23 @@
       1 resources/lang/el-GR/forms.php
       1 resources/lang/el-GR/dashboard.php
       1 resources/lang/el-GR/cachet.php
-      1 resources/lang/el/forms.php
-      1 resources/lang/el/dashboard.php
-      1 resources/lang/el/cachet.php
       1 resources/lang/de/validation.php
       1 resources/lang/de/setup.php
       1 resources/lang/de/pagination.php
       1 resources/lang/de/forms.php
+      1 resources/lang/de/dashboard.php
+      1 resources/lang/de/cachet.php
       1 resources/lang/de-DE/validation.php
       1 resources/lang/de-DE/setup.php
       1 resources/lang/de-DE/pagination.php
       1 resources/lang/de-DE/dashboard.php
       1 resources/lang/de-DE/cachet.php
-      1 resources/lang/de/dashboard.php
-      1 resources/lang/de/cachet.php
       1 resources/lang/da/validation.php
       1 resources/lang/da/setup.php
       1 resources/lang/da/pagination.php
       1 resources/lang/da/forms.php
+      1 resources/lang/da/dashboard.php
+      1 resources/lang/da/cachet.php
       1 resources/lang/da-DK/validation.php
       1 resources/lang/da-DK/setup.php
       1 resources/lang/da-DK/pagination.php
@@ -765,13 +764,12 @@
       1 resources/lang/da-DK/forms.php
       1 resources/lang/da-DK/dashboard.php
       1 resources/lang/da-DK/cachet.php
-      1 resources/lang/da/dashboard.php
-      1 resources/lang/da/cachet.php
       1 resources/lang/cs/validation.php
       1 resources/lang/cs/setup.php
       1 resources/lang/cs/pagination.php
       1 resources/lang/cs/forms.php
       1 resources/lang/cs/dashboard.php
+      1 resources/lang/cs/cachet.php
       1 resources/lang/cs-CZ/validation.php
       1 resources/lang/cs-CZ/setup.php
       1 resources/lang/cs-CZ/pagination.php
@@ -779,11 +777,12 @@
       1 resources/lang/cs-CZ/forms.php
       1 resources/lang/cs-CZ/dashboard.php
       1 resources/lang/cs-CZ/cachet.php
-      1 resources/lang/cs/cachet.php
       1 resources/lang/ca/validation.php
       1 resources/lang/ca/setup.php
       1 resources/lang/ca/pagination.php
       1 resources/lang/ca/forms.php
+      1 resources/lang/ca/dashboard.php
+      1 resources/lang/ca/cachet.php
       1 resources/lang/ca-ES/validation.php
       1 resources/lang/ca-ES/setup.php
       1 resources/lang/ca-ES/pagination.php
@@ -791,10 +790,12 @@
       1 resources/lang/ca-ES/forms.php
       1 resources/lang/ca-ES/dashboard.php
       1 resources/lang/ca-ES/cachet.php
-      1 resources/lang/ca/dashboard.php
-      1 resources/lang/ca/cachet.php
       1 resources/lang/ar/validation.php
       1 resources/lang/ar/setup.php
+      1 resources/lang/ar/pagination.php
+      1 resources/lang/ar/forms.php
+      1 resources/lang/ar/dashboard.php
+      1 resources/lang/ar/cachet.php
       1 resources/lang/ar-SA/validation.php
       1 resources/lang/ar-SA/setup.php
       1 resources/lang/ar-SA/pagination.php
@@ -802,10 +803,12 @@
       1 resources/lang/ar-SA/forms.php
       1 resources/lang/ar-SA/dashboard.php
       1 resources/lang/ar-SA/cachet.php
-      1 resources/lang/ar/pagination.php
-      1 resources/lang/ar/forms.php
-      1 resources/lang/ar/dashboard.php
-      1 resources/lang/ar/cachet.php
+      1 resources/lang/af/validation.php
+      1 resources/lang/af/setup.php
+      1 resources/lang/af/pagination.php
+      1 resources/lang/af/forms.php
+      1 resources/lang/af/dashboard.php
+      1 resources/lang/af/cachet.php
       1 resources/lang/af-ZA/validation.php
       1 resources/lang/af-ZA/setup.php
       1 resources/lang/af-ZA/pagination.php
@@ -813,21 +816,13 @@
       1 resources/lang/af-ZA/forms.php
       1 resources/lang/af-ZA/dashboard.php
       1 resources/lang/af-ZA/cachet.php
-      1 resources/lang/af/validation.php
-      1 resources/lang/af/setup.php
-      1 resources/lang/af/pagination.php
-      1 resources/lang/af/forms.php
-      1 resources/lang/af/dashboard.php
-      1 resources/lang/af/cachet.php
       1 resources/css/app.css
-      1 resources/assets/sass/_vendors.scss
       1 resources/assets/sass/plugins/_sweetalert.scss
       1 resources/assets/sass/plugins/_sortable.scss
       1 resources/assets/sass/plugins/_messenger.scss
       1 resources/assets/sass/plugins/_jquery.minicolors.scss
       1 resources/assets/sass/plugins/_flatpickr.scss
       1 resources/assets/sass/plugins/_animate.scss
-      1 resources/assets/sass/_palette.scss
       1 resources/assets/sass/modules/_well.scss
       1 resources/assets/sass/modules/_variables.scss
       1 resources/assets/sass/modules/_tabs.scss
@@ -838,9 +833,6 @@
       1 resources/assets/sass/modules/_btns.scss
       1 resources/assets/sass/modules/_bootstrap.scss
       1 resources/assets/sass/modules/_alerts.scss
-      1 resources/assets/sass/_helpers.scss
-      1 resources/assets/sass/_errors.scss
-      1 resources/assets/sass/dashboard.scss
       1 resources/assets/sass/dashboard/partials/_wrapper.scss
       1 resources/assets/sass/dashboard/partials/_sidebar.scss
       1 resources/assets/sass/dashboard/partials/_navbar.scss
@@ -850,25 +842,30 @@
       1 resources/assets/sass/dashboard/pages/_setup.scss
       1 resources/assets/sass/dashboard/pages/_login.scss
       1 resources/assets/sass/dashboard/pages/_dashboard.scss
+      1 resources/assets/sass/dashboard.scss
       1 resources/assets/sass/app.scss
-      1 resources/assets/js/components/FetchData.vue
+      1 resources/assets/sass/_vendors.scss
+      1 resources/assets/sass/_palette.scss
+      1 resources/assets/sass/_helpers.scss
+      1 resources/assets/sass/_errors.scss
       1 resources/assets/js/components/dashboard/UpdateIncident.vue
       1 resources/assets/js/components/dashboard/ReportSchedule.vue
       1 resources/assets/js/components/dashboard/ReportIncident.vue
       1 resources/assets/js/components/dashboard/InviteTeam.vue
       1 resources/assets/js/components/dashboard/Dashboard.vue
+      1 resources/assets/js/components/FetchData.vue
       1 resources/assets/js/bootstrap.js
       1 public/mix.js
       1 public/mix.46bdcf356e69eb1117ec.js
       1 public/img/favicon.png
+      1 public/img/favicon.ico
       1 public/img/favicon-medium-alert.png
       1 public/img/favicon-medium-alert.ico
-      1 public/img/favicon.ico
       1 public/img/favicon-high-alert.png
       1 public/img/favicon-high-alert.ico
+      1 public/img/cachet-logo@2x.png
       1 public/img/cachet-logo.svg
       1 public/img/cachet-logo.png
-      1 public/img/cachet-logo@2x.png
       1 public/img/cachet-icon.png
       1 public/img/button-email--dark-grey.png
       1 public/img/apple-touch-icon.png
@@ -879,7 +876,6 @@
       1 public/img/apple-touch-icon-144x144.png
       1 public/img/apple-touch-icon-120x120.png
       1 public/img/apple-touch-icon-114x114.png
-      1 public/.htaccess
       1 public/fonts/ionicons.woff
       1 public/fonts/ionicons.ttf
       1 public/fonts/ionicons.svg
@@ -898,18 +894,8 @@
       1 public/dist/css/dashboard/dashboard.23178384bd205669aa1bf4d387ba070d.css
       1 public/dist/css/app.feac6a0c1283b11117bc898e9697488a.css
       1 public/dist/css/app.8e642081c214028ed55259aac8d62dee.css
+      1 public/.htaccess
       1 phpunit.xml.dist
-      1 LICENSE.md
-      1 LICENSE
-      1 .github/workflows/fix-code-styling.yml
-      1 .github/no-response.yml
-      1 .github/ISSUE_TEMPLATE/config.yml
-      1 .github/FUNDING.yml
-      1 .github/DEPENDABOT.yml
-      1 .github/dependabot.yml
-      1 .github/config.yml
-      1 .github/CODE_OF_CONDUCT.md
-      1 .editorconfig
       1 docs/upgrade/UPGRADE-2.4.md
       1 docs/third-party-integrations.md
       1 docs/setup/prerequisites.md
@@ -919,7 +905,6 @@
       1 docs/setup/configuring-queue.md
       1 docs/setup/configuring-mail.md
       1 docs/setup/beacons.md
-      1 docs/README.md
       1 docs/metrics/index.md
       1 docs/metrics/create-metric.md
       1 docs/incidents/index.md
@@ -932,6 +917,7 @@
       1 docs/api/api-documentation.md
       1 docs/api/api-authentication.md
       1 docs/administration-guide/README.md
+      1 docs/README.md
       1 database/seeds/DatabaseSeeder.php
       1 database/migrations/2026_08_10_092944_create_jobs_table.php
       1 database/migrations/2019_12_12_131400_AlterJobsDropReserved.php
@@ -989,8 +975,8 @@
       1 database/migrations/2015_01_05_202446_CreateIncidentTemplatesTable.php
       1 database/migrations/2015_01_05_201444_CreateComponentsTable.php
       1 database/migrations/2015_01_05_201324_CreateComponentGroupsTable.php
-      1 database/.gitignore
       1 database/factories/ModelFactory.php
+      1 database/.gitignore
       1 crowdin.yml
       1 config/twigbridge.php
       1 config/trustedproxy.php
@@ -1007,6 +993,7 @@
       1 bootstrap/autoload.php
       1 art/cachet-core-light.svg
       1 art/cachet-core-dark.svg
+      1 app/helpers.php
       1 app/Subscribers/CommandSubscriber.php
       1 app/Settings/WriteException.php
       1 app/Settings/SettingsException.php
@@ -1049,18 +1036,18 @@
       1 app/Models/Subscription.php
       1 app/Models/Subscriber.php
       1 app/Models/Setting.php
-      1 app/Models/Schedule.php
       1 app/Models/ScheduleComponent.php
+      1 app/Models/Schedule.php
       1 app/Models/MetricPoint.php
       1 app/Models/Metric.php
       1 app/Models/Meta.php
       1 app/Models/Invite.php
       1 app/Models/IncidentUpdate.php
       1 app/Models/IncidentTemplate.php
-      1 app/Models/Incident.php
       1 app/Models/IncidentComponent.php
-      1 app/Models/Component.php
+      1 app/Models/Incident.php
       1 app/Models/ComponentGroup.php
+      1 app/Models/Component.php
       1 app/Models/Action.php
       1 app/Integrations/GitHub/Releases.php
       1 app/Integrations/Core/System.php
@@ -1131,7 +1118,6 @@
       1 app/Http/Controllers/Api/ComponentGroupController.php
       1 app/Http/Controllers/Api/ComponentController.php
       1 app/Http/Controllers/Api/AbstractApiController.php
-      1 app/helpers.php
       1 app/Exceptions/Transformers/BusTransformer.php
       1 app/Exceptions/Filters/ApiFilter.php
       1 app/Exceptions/Displayers/ThrottleDisplayer.php
@@ -1193,11 +1179,11 @@
       1 app/Bus/Handlers/Commands/IncidentUpdate/RemoveIncidentUpdateCommandHandler.php
       1 app/Bus/Handlers/Commands/IncidentUpdate/CreateIncidentUpdateCommandHandler.php
       1 app/Bus/Handlers/Commands/Incident/RemoveIncidentCommandHandler.php
-      1 app/Bus/Handlers/Commands/Component/UpdateComponentCommandHandler.php
-      1 app/Bus/Handlers/Commands/Component/RemoveComponentCommandHandler.php
       1 app/Bus/Handlers/Commands/ComponentGroup/UpdateComponentGroupCommandHandler.php
       1 app/Bus/Handlers/Commands/ComponentGroup/RemoveComponentGroupCommandHandler.php
       1 app/Bus/Handlers/Commands/ComponentGroup/CreateComponentGroupCommandHandler.php
+      1 app/Bus/Handlers/Commands/Component/UpdateComponentCommandHandler.php
+      1 app/Bus/Handlers/Commands/Component/RemoveComponentCommandHandler.php
       1 app/Bus/Handlers/Commands/Component/CreateComponentCommandHandler.php
       1 app/Bus/Exceptions/User/UserExceptionInterface.php
       1 app/Bus/Exceptions/Subscriber/SubscriberExceptionInterface.php
@@ -1292,14 +1278,28 @@
       1 app/Bus/Commands/Invite/ClaimInviteCommand.php
       1 app/Bus/Commands/IncidentUpdate/UpdateIncidentUpdateCommand.php
       1 app/Bus/Commands/IncidentUpdate/RemoveIncidentUpdateCommand.php
-      1 app/Bus/Commands/Incident/UpdateIncidentCommand.php
       1 app/Bus/Commands/IncidentUpdate/CreateIncidentUpdateCommand.php
+      1 app/Bus/Commands/Incident/UpdateIncidentCommand.php
       1 app/Bus/Commands/Incident/RemoveIncidentCommand.php
       1 app/Bus/Commands/Incident/CreateIncidentCommand.php
-      1 app/Bus/Commands/Component/UpdateComponentCommand.php
-      1 app/Bus/Commands/Component/RemoveComponentCommand.php
       1 app/Bus/Commands/ComponentGroup/UpdateComponentGroupCommand.php
       1 app/Bus/Commands/ComponentGroup/RemoveComponentGroupCommand.php
       1 app/Bus/Commands/ComponentGroup/CreateComponentGroupCommand.php
+      1 app/Bus/Commands/Component/UpdateComponentCommand.php
+      1 app/Bus/Commands/Component/RemoveComponentCommand.php
       1 app/Bus/Commands/Component/CreateComponentCommand.php
+      1 VERSION
+      1 SECURITY.md
+      1 LICENSE.md
+      1 LICENSE
+      1 .travis.yml
+      1 .github/workflows/fix-code-styling.yml
+      1 .github/no-response.yml
+      1 .github/dependabot.yml
+      1 .github/config.yml
+      1 .github/ISSUE_TEMPLATE/config.yml
+      1 .github/FUNDING.yml
+      1 .github/DEPENDABOT.yml
+      1 .github/CODE_OF_CONDUCT.md
+      1 .editorconfig
       1 .amp/services.yaml

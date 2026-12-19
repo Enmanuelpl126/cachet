@@ -32,8 +32,7 @@ Este repositorio es un *fork* de [Cachet 3.x](https://github.com/cachethq/cachet
 
 ### Instalación y ejecución
 
-
-- PHP 8.3 o superior 
+- PHP 8.3 o una versión compatible con `composer.lock`.
 - Composer .
 - Una base de datos compatible, como SQLite, MySQL, MariaDB o PostgreSQL.
 - Extensiones de PHP requeridas por las dependencias del proyecto.
@@ -43,22 +42,72 @@ Este repositorio es un *fork* de [Cachet 3.x](https://github.com/cachethq/cachet
 
 - Dependencias de desarrollo instaladas mediante `composer install`.
 - SQLite en memoria para las pruebas automatizadas.
-- Xdebug  para ejecutar Mutation Testing con Infection.
+- Xdebug  para generar cobertura al ejecutar Infection.
 
 
 
 ## Instalación
 
-Desde la terminal ejecuta el siguiente comando:
+Los siguientes pasos usan PowerShell en Windows y SQLite como base de datos local. 
+
+### 1. Clonar el repositorio
 
 ```bat
 git clone https://github.com/Enmanuelpl126/cachet.git
+cd cachet
 ```
+
+### 2. Instalar las dependencias
+
+Desde la raíz del repositorio, ejecute el siguiente comando.
+
+```powershell
+composer install
+```
+
+### 3. Preparar el entorno local
+
+Copie el archivo de ejemplo si aún no existe `.env`. Si ya existe, conserve su configuración.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Para una instalación nueva, inicialice la clave de la aplicación y ajuste `APP_URL` en `.env` a `http://127.0.0.1:8000`.
+
+```powershell
+php artisan key:generate
+```
+
+### 4. Preparar la base de datos
+
+Con `DB_CONNECTION=sqlite` en `.env`, cree el archivo si todavía no existe y ejecute las migraciones.
+
+```powershell
+if (-not (Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }
+php artisan migrate
+```
+
+Si utiliza MySQL, MariaDB o PostgreSQL, cree primero la base de datos y configure `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env`. Después ejecute `php artisan migrate`.
+
+### 5. Iniciar la aplicación
+
+Para publicar los recursos y arrancar el servidor local, ejecute estos comandos desde la raíz del repositorio.
+
+```powershell
+php artisan vendor:publish --tag=cachet-assets
+php artisan filament:assets
+php artisan serve
+```
+
+Abra <http://127.0.0.1:8000> en el navegador. Para detener el servidor, presione `Ctrl+C`.
 
 
 ## Instrucciones para reproducción de análisis
 
-Ejecute los comandos desde la raíz del repositorio. Para los comandos del historial y el script, abra Git Bash. Para las pruebas de PHP, puede utilizar CMD desde Windows Terminal. Instale previamente las dependencias del proyecto.
+Ejecute los comandos desde la raíz del repositorio. Para los comandos del historial y el script, abra Git Bash. Para los comandos de PHP, puede usar PowerShell. Instale previamente las dependencias con `composer install` y compruebe que `php` esté disponible en la terminal elegida.
+
+Los comandos regeneran reportes locales y pueden sobrescribir archivos de evidencia existentes. Para reproducir el análisis histórico, use una clonación completa sin `--depth`. Los resultados pueden variar si cambia el historial disponible.
 
 ### Análisis del historial de Git
 
@@ -89,7 +138,7 @@ Los siguientes comandos generan reportes de métricas del código PHP. Para ejec
 PHPLOC calcula métricas del código, incluidas medidas de complejidad. El comando excluye las carpetas indicadas y guarda la salida en `reporte_CC_phploc.txt`.
 
 ```bash
-php phploc.phar --exclude vendor,node_modules,storage,public,bootstrap/cache . > reporte_CC_phploc.txt
+php phploc.phar --exclude vendor --exclude node_modules --exclude storage --exclude public --exclude bootstrap/cache . > reporte_CC_phploc.txt
 ```
 
 #### Reporte de tamaño y diseño con PHP Mess Detector
@@ -97,12 +146,12 @@ php phploc.phar --exclude vendor,node_modules,storage,public,bootstrap/cache . >
 PHP Mess Detector aplica las reglas de tamaño y diseño seleccionadas. El resultado se guarda en `reporte_CS_phpmd.txt`.
 
 ```bash
-php phpmd.phar codesize,design --exclude vendor/,node_modules/,storage/,public/,bootstrap/cache/,tests/ > reporte_CS_phpmd.txt
+php phpmd.phar app,bootstrap/app.php,bootstrap/providers.php,config,database,resources,routes text codesize,design > reporte_CS_phpmd.txt
 ```
 
 #### Ejecución del script incluido
 
-El script incluido automatiza los reportes del historial y el análisis estático y guarda sus resultados en `evidence/msr/`. 
+El script incluido genera los reportes del historial y de PHPLOC en `evidence/msr/`. Para el reporte de PHPMD, ejecute el comando de la sección anterior.
 
 ```bash
 bash script/analisis.sh
@@ -120,8 +169,10 @@ php artisan test --filter=UserPropertyTest
 
 Infection introduce cambios temporales en el código y ejecuta las pruebas para comprobar si los detectan. El comando utiliza la configuración indicada y cuatro procesos. La opción final muestra las mutaciones durante la ejecución.
 
-```bash
-vendor\infection\infection\bin\infection --configuration=tests/infection.json5 --threads=4 --show-mutations=max
+
+
+```powershell
+php vendor\infection\infection\bin\infection --configuration=tests/infection.json5 --threads=4 --show-mutations=max
 ```
 
 Un mutante eliminado indica que una prueba detectó el cambio. Un mutante escapado pasó las pruebas. El registro se encuentra en `evidence/verification/infection.log`.
