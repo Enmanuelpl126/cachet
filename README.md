@@ -2,7 +2,7 @@
 
 <p align="center">
     <picture>
-      <source media="prefers-color-scheme: dark" srcset="art/cachet-core-dark.svg">
+      <source media="prefers-color-scheme: light" srcset="art/cachet-core-dark.svg">
       <img alt="Cachet Core" src="art/cachet-core-light.svg">
     </picture>
 </p>
@@ -131,7 +131,7 @@ git shortlog -sn --since="2023-01-01" --until="2026-11-22" | grep -viE '\[bot\]|
 
 ### Análisis estático
 
-Los siguientes comandos generan reportes de métricas del código PHP. Para ejecutarlos, los archivos `phploc.phar` y `phpmd.phar` deben estar disponibles en la raíz del proyecto.
+Los siguientes comandos generan reportes de métricas del código PHP.
 
 #### Reporte de métricas con PHPLOC
 
@@ -151,7 +151,7 @@ php phpmd.phar app,bootstrap/app.php,bootstrap/providers.php,config,database,res
 
 #### Ejecución del script incluido
 
-El script incluido genera los reportes del historial y de PHPLOC en `evidence/msr/`. Para el reporte de PHPMD, ejecute el comando de la sección anterior.
+El script incluido ejecuta los 4 comando automáticante . 
 
 ```bash
 bash script/analisis.sh
@@ -167,8 +167,9 @@ php artisan test --filter=UserPropertyTest
 
 ### Pruebas de mutación
 
-Infection introduce cambios temporales en el código y ejecuta las pruebas para comprobar si los detectan. El comando utiliza la configuración indicada y cuatro procesos. La opción final muestra las mutaciones durante la ejecución.
+Infection introduce cambios temporales en el código y ejecuta las pruebas para comprobar si los detectan. El comando utiliza la configuración indicada y cuatro procesos. La opción final muestra las mutaciones durante la ejecución. 
 
+Para ejecutar estas pruebas, debe tener Xdebug instalado y habilitado en PHP. 
 
 
 ```powershell
